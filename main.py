@@ -31,6 +31,8 @@ def main() -> None:
         raise SystemExit("line must be a single line")
     if not 1 <= len(line) <= 180:
         raise SystemExit(f"line is {len(line)} characters, must be 1-180")
+    if len(line.split()) > 25:
+        raise SystemExit(f"line is {len(line.split())} words, must be at most 25")
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(line + "\n", encoding="utf-8")
